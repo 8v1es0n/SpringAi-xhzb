@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xhzb.nursing.mapper.DutyRosterMapper">
+
+    <resultMap type="com.xhzb.nursing.domain.DutyRoster" id="DutyRosterResult">
+        <result property="rosterId"    column="roster_id"    />
+        <result property="userId"      column="user_id"      />
+        <result property="shiftId"     column="shift_id"     />
+        <result property="dutyDate"    column="duty_date"    />
+        <result property="status"      column="status"       />
+        <result property="remark"      column="remark"       />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"  column="create_time"  />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"  column="update_time"  />
+        <!-- 关联字段 -->
+        <result property="shiftName"   column="shift_name"   />
+        <result property="userName"    column="user_name"    />
+    </resultMap>
+
+    <sql id="selectDutyRosterVo">
+        select r.roster_id, r.user_id, r.shift_id, r.duty_date, r.status,
+               r.remark, r.create_by, r.create_time, r.update_by, r.update_time,
+               s.shift_name, u.nick_name as user_name
+        from duty_roster r
+        left join shift_config s on r.shift_id = s.shift_id
+        left join sys_user u on r.user_id = u.user_id
+    </sql>
+
+    <select id="selectDutyRosterList" parameterType="DutyRoster" resultMap="DutyRosterResult">
+        <include refid="selectDutyRosterVo"/>
+        <where>
+            <if test="userId != null">
+                AND r.user_id = #{userId}
+            </if>
+            <if test="shiftId != null">
+                AND r.shift_id = #{shiftId}
+            </if>
+            <if test="dutyDate != null and dutyDate != ''">
+                AND r.duty_date = #{dutyDate}
+            </if>
+            <if test="status != null and status != ''">
+                AND r.status = #{status}
+            </if>
+        </where>
+        order by r.duty_date desc, r.roster_id asc
+    </select>
+
+    <select id="selectDutyRosterById" parameterType="Long" resultMap="DutyRosterResult">
+        <include refid="selectDutyRosterVo"/>
+        where r.roster_id = #{rosterId}
+    </select>
+
+    <!-- 查询当前时刻在岗的值班人员 -->
+    <select id="selectCurrentDutyUsers" resultMap="DutyRosterResult">
+        <include refid="selectDutyRosterVo"/>
+        where r.status = '0'
+          and (
+              (s.is_next_day = 0 and curtime() between s.start_time and s.end_time)
+              or
+              (s.is_next_day = 1 and (curtime() >= s.start_time or curtime() &lt;= s.end_time))
+          )
+          and (
+              (s.is_next_day = 0 and r.duty_date = curdate())
+              or
+              (s.is_next_day = 1 and r.duty_date = case when curtime() >= s.start_time then curdate() else date_sub(curdate(), interval 1 day) end)
+          )
+    </select>
+
+    <!-- 按日期查询排班列表 -->
+    <select id="selectRosterByDate" parameterType="String" resultMap="DutyRosterResult">
+        <include refid="selectDutyRosterVo"/>
+        where r.duty_date = #{date}
+        order by r.user_id asc
+    </select>
+
+    <insert id="insertDutyRoster" parameterType="DutyRoster" useGeneratedKeys="true" keyProperty="rosterId">
+        insert into duty_roster (
+            user_id, shift_id, duty_date, status,
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            create_time
+        ) values (
+            #{userId}, #{shiftId}, #{dutyDate},
+            <if test="status != null and status != ''">#{status}</if><if test="status == null or status == ''">'0'</if>,
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
+        )
+    </insert>
+
+    <update id="updateDutyRoster" parameterType="DutyRoster">
+        update duty_roster
+        <set>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="shiftId != null">shift_id = #{shiftId},</if>
+            <if test="dutyDate != null">duty_date = #{dutyDate},</if>
+            <if test="status != null and status != ''">status = #{status},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            update_time = sysdate()
+        </set>
+        where roster_id = #{rosterId}
+    </update>
+
+    <delete id="deleteDutyRosterById" parameterType="Long">
+        delete from duty_roster where roster_id = #{rosterId}
+    </delete>
+
+    <delete id="deleteDutyRosterByIds" parameterType="Long">
+        delete from duty_roster where roster_id in
+        <foreach item="rosterId" collection="array" open="(" separator="," close=")">
+            #{rosterId}
+        </foreach>
+    </delete>
+
+</mapper>

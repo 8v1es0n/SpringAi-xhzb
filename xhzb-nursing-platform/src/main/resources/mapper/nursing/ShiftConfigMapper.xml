@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xhzb.nursing.mapper.ShiftConfigMapper">
+
+    <resultMap type="com.xhzb.nursing.domain.ShiftConfig" id="ShiftConfigResult">
+        <result property="shiftId"    column="shift_id"    />
+        <result property="shiftName"  column="shift_name"  />
+        <result property="startTime"  column="start_time"  />
+        <result property="endTime"    column="end_time"    />
+        <result property="isNextDay"  column="is_next_day" />
+        <result property="sortOrder"  column="sort_order"  />
+        <result property="remark"     column="remark"      />
+        <result property="createBy"   column="create_by"   />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy"   column="update_by"   />
+        <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="selectShiftConfigVo">
+        select shift_id, shift_name, start_time, end_time, is_next_day, sort_order,
+               remark, create_by, create_time, update_by, update_time
+        from shift_config
+    </sql>
+
+    <select id="selectShiftConfigList" parameterType="ShiftConfig" resultMap="ShiftConfigResult">
+        <include refid="selectShiftConfigVo"/>
+        <where>
+            <if test="shiftName != null and shiftName != ''">
+                AND shift_name like concat('%', #{shiftName}, '%')
+            </if>
+            <if test="isNextDay != null">
+                AND is_next_day = #{isNextDay}
+            </if>
+        </where>
+        order by sort_order asc, shift_id asc
+    </select>
+
+    <select id="selectShiftConfigById" parameterType="Integer" resultMap="ShiftConfigResult">
+        <include refid="selectShiftConfigVo"/>
+        where shift_id = #{shiftId}
+    </select>
+
+    <insert id="insertShiftConfig" parameterType="ShiftConfig" useGeneratedKeys="true" keyProperty="shiftId">
+        insert into shift_config (
+            <if test="shiftName != null and shiftName != ''">shift_name,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="isNextDay != null">is_next_day,</if>
+            <if test="sortOrder != null">sort_order,</if>
+            <if test="remark != null and remark != ''">remark,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            create_time
+        ) values (
+            <if test="shiftName != null and shiftName != ''">#{shiftName},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="isNextDay != null">#{isNextDay},</if>
+            <if test="sortOrder != null">#{sortOrder},</if>
+            <if test="remark != null and remark != ''">#{remark},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            sysdate()
+        )
+    </insert>
+
+    <update id="updateShiftConfig" parameterType="ShiftConfig">
+        update shift_config
+        <set>
+            <if test="shiftName != null and shiftName != ''">shift_name = #{shiftName},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="isNextDay != null">is_next_day = #{isNextDay},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            update_time = sysdate()
+        </set>
+        where shift_id = #{shiftId}
+    </update>
+
+    <delete id="deleteShiftConfigById" parameterType="Integer">
+        delete from shift_config where shift_id = #{shiftId}
+    </delete>
+
+    <delete id="deleteShiftConfigByIds" parameterType="Integer">
+        delete from shift_config where shift_id in
+        <foreach item="shiftId" collection="array" open="(" separator="," close=")">
+            #{shiftId}
+        </foreach>
+    </delete>
+
+</mapper>

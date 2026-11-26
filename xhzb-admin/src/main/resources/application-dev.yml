@@ -44,7 +44,7 @@ spring:
     driverClassName: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql:///xhzb?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
     username: root
-    password: root
+    password: 1234
   # redis 配置
   data:
     redis:
@@ -55,7 +55,7 @@ spring:
       # 数据库索引
       database: 0
       # 密码
-      password:
+      password: 123456
       # 连接超时时间
       timeout: 10s
       jedis:
@@ -76,7 +76,7 @@ springdoc:
       packages-to-scan: com.xhzb
 # oss的配置，要根据自己实际情况来进行修改
 oss:
-  endpoint: oss-cn-zhangjiakou.aliyuncs.com
-  accessKeyId: ${OSS_API_KEY}
-  accessKeySecret: ${OSS_SECRECT}
-  bucketName: yjy-oss-files
+  endpoint: ${OSS_XHZB_ENDPOINT}
+  accessKeyId: ${OSS_XHZB_ACCESS_ID}
+  accessKeySecret: ${OSS_XHZB_ACCESS_SECRECT}
+  bucketName: ${OSS_XHZB_BUCKET_NAME}
