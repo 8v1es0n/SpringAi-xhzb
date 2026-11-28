@@ -30,7 +30,7 @@ public class XhzbTools {
     @Tool(description = "根据价格查询获取护理项目信息")
     public List<NursingProject> getNursingProjectInfoByPrice(@ToolParam(description = "查询低于用户提问价格的护理项目信息") Double price) {
         // 获取护理项目信息   eq   le   ne
-        LambdaQueryWrapper<NursingProject> nplqw = new LambdaQueryWrapper<NursingProject>();
+        LambdaQueryWrapper<NursingProject> nplqw = new LambdaQueryWrapper<>();
         nplqw = nplqw.le(NursingProject::getPrice, price);
         return nursingProjectService.list(nplqw);
     }

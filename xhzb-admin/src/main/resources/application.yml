@@ -17,6 +17,10 @@ ruoyi:
 spring:
   profiles:
     active: dev
+  # 始终开启控制台彩色日志输出
+  output:
+    ansi:
+      enabled: always
 
 # 用户配置
 user:
@@ -33,7 +37,7 @@ token:
   # 令牌密钥
   secret: abcdefghijklmnopqrstuvwxyz
   # 令牌有效期（默认30分钟）
-  expireTime: 30
+  expireTime: 60
 # MyBatisPlus配置
 mybatis-plus:
   # 搜索指定包别名
