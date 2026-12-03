@@ -106,4 +106,14 @@ public class RoomController extends BaseController
         return toAjax(roomService.deleteRoomByIds(ids));
     }
 
+    /**
+     * 按照房间id查询楼层、房间、价格
+     * @param id    房间id
+     * @return  返回结果
+     */
+    @GetMapping("/one/{id}")
+    public R<RoomVo> getRoomById(@PathVariable("id") Long id){
+        RoomVo roomVo = roomService.getRoomById(id);
+        return R.ok(roomVo);
+    }
 }

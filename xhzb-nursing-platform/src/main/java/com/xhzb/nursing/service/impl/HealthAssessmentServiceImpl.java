@@ -19,6 +19,7 @@ import com.xhzb.nursing.domain.dto.health.BasicInfo;
 import com.xhzb.nursing.domain.dto.health.ElderAssessmentDto;
 import com.xhzb.nursing.domain.dto.health.HealthAssessmentDto;
 import com.xhzb.nursing.mapper.HealthAssessmentReportMapper;
+import com.xhzb.nursing.service.IHealthAssessmentDataCollectionService;
 import com.xhzb.nursing.service.IHealthAssessmentReportService;
 import com.xhzb.nursing.util.JSONFormatUtils;
 import com.xhzb.oss.client.OSSAliyunFileStorageService;
@@ -33,6 +34,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Arrays;
+import java.util.Map;
 
 /**
  * 健康评估记录Service业务层处理
@@ -48,7 +50,7 @@ public class HealthAssessmentServiceImpl extends ServiceImpl<HealthAssessmentMap
     @Autowired
     private IHealthAssessmentReportService healthAssessmentReportService;
     @Autowired
-    private HealthAssessmentDataCollectionServiceImpl healthAssessmentDataCollectionService;
+    private IHealthAssessmentDataCollectionService healthAssessmentDataCollectionService;
 
     /**
      * 查询健康评估记录
@@ -227,6 +229,21 @@ public class HealthAssessmentServiceImpl extends ServiceImpl<HealthAssessmentMap
         return assessmentId;//  healthAssessment_Id
     }
 
+    @Override
+    public Map<String, Object> getElderInfoById(Long id) {
+        //  根据健康评估id 查询采集表信息  封装到Map中
+        String basicInfo = healthAssessmentDataCollectionService
+                .selectHealthAssessmentDataCollectionById(id)
+                .getBasicInfo();
+
+        HealthAssessment healthAssessment = getById(id);
+        Map<String, Object> bean = JSONUtil.toBean(basicInfo, Map.class);
+        bean.put("coreSuggestion", healthAssessment.getCoreSuggestion());
+        bean.put("phone",bean.get("elderContact"));// 老人电话
+        bean.put("idCardNo",bean.get("idCard"));// 身份证
+        bean.put("name",healthAssessment.getElderName());// 老人姓名
+        return bean;
+    }
 
 
     private String getTwoPrompt(ElderAssessmentDto elderAssessmentDto, HealthAssessmentReport healthAssessmentReport) {

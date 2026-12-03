@@ -6,6 +6,8 @@ import com.xhzb.common.core.domain.AjaxResult;
 import com.xhzb.common.core.domain.R;
 import com.xhzb.common.enums.BusinessType;
 import com.xhzb.nursing.domain.Floor;
+import com.xhzb.nursing.domain.vo.RoomVo;
+import com.xhzb.nursing.domain.vo.TreeVo;
 import com.xhzb.nursing.service.IFloorService;
 import com.xhzb.nursing.domain.vo.FloorVo;
 import io.swagger.v3.oas.annotations.Operation;
@@ -95,5 +97,16 @@ public class FloorController extends BaseController
     public R<List<Floor>> getAllFloorsWithNur() {
         List<Floor> list = floorService.selectAllByNur();
         return R.ok(list);
+    }
+
+    /**
+     * 5.5 根据床位状态查询所有楼层数据
+     * @param status    床位状态
+     * @return  返回数据
+     */
+    @GetMapping("/getRoomAndBedByBedStatus/{status}")
+    public AjaxResult getRoomAndBedByBedStatus(@PathVariable Integer status){
+        List<TreeVo> list = floorService.getRoomAndBedByBedStatus(status);
+        return success(list);
     }
 }

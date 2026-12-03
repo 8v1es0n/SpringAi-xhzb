@@ -2,6 +2,7 @@ package com.xhzb.nursing.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.xhzb.nursing.domain.Floor;
+import com.xhzb.nursing.domain.vo.TreeVo;
 import com.xhzb.nursing.mapper.FloorMapper;
 import com.xhzb.nursing.service.IFloorService;
 import com.xhzb.nursing.domain.vo.FloorVo;
@@ -91,5 +92,15 @@ public class FloorServiceImpl extends ServiceImpl<FloorMapper, Floor> implements
     @Override
     public List<Floor> selectAllByNur() {
         return floorMapper.selectAllByNur();
+    }
+
+    /**
+     * 5.5 根据床位状态查询所有楼层数据
+     * @param status    床位状态
+     * @return  返回数据
+     */
+    @Override
+    public List<TreeVo> getRoomAndBedByBedStatus(Integer status) {
+        return floorMapper.getRoomAndBedByBedStatus(status);
     }
 }

@@ -2,6 +2,7 @@ package com.xhzb.nursing.controller;
 
 import java.sql.Wrapper;
 import java.util.List;
+import java.util.Map;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.xhzb.nursing.domain.HealthAssessmentDataCollection;
@@ -147,5 +148,16 @@ public class HealthAssessmentController extends BaseController
     @PostMapping("/assessmentData")
     public AjaxResult assessmentData(@RequestBody ElderAssessmentDto  elderAssessmentDto){
         return success(healthAssessmentService.assessmentData(elderAssessmentDto));
+    }
+
+    /**
+     * 查旬老人信息
+     * @param id    健康评估表id
+     * @return  返回老人信息
+     */
+    @GetMapping("/elder/{id}")
+    public AjaxResult getElderInfoById(@PathVariable Long id){
+        Map<String, Object> elderInfo = healthAssessmentService.getElderInfoById(id);
+        return success(elderInfo);
     }
 }

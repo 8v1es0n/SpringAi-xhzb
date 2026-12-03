@@ -2,6 +2,7 @@ package com.xhzb.nursing.controller;
 
 import java.util.List;
 
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.xhzb.nursing.domain.vo.NursingLevelVo;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -96,5 +97,14 @@ public class NursingLevelController extends BaseController
     public AjaxResult remove(@Schema(name = "护理等级ID", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable Long[] ids)
     {
         return toAjax(nursingLevelService.deleteNursingLevelByIds(ids));
+    }
+
+    /**
+     * 5.4 查询所有护理等级列表
+     * @return  返回结果
+     */
+    @GetMapping("/listAll")
+    public AjaxResult listAll(){
+        return success(nursingLevelService.list(Wrappers.<NursingLevel>lambdaQuery().eq(NursingLevel::getStatus,1)));
     }
 }
