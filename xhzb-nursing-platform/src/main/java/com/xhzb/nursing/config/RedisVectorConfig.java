@@ -7,13 +7,15 @@ import org.springframework.ai.vectorstore.redis.RedisVectorStore;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import redis.clients.jedis.JedisPooled;
+import org.springframework.boot.autoconfigure.data.redis.RedisProperties;
 
 @Configuration
 public class RedisVectorConfig {
 
     @Bean
-    public JedisPooled jedisPooled() {
-        return new JedisPooled("192.168.16.128", 6380, "redis", "123456");
+    public JedisPooled jedisPooled(RedisProperties redisProperties) {
+        return new JedisPooled(redisProperties.getHost(), redisProperties.getPort(),
+                redisProperties.getUsername(), redisProperties.getPassword());
     }
 
     @Bean
