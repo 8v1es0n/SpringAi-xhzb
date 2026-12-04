@@ -81,6 +81,19 @@ spring:
         options:
           model: qwen3.7-text-embedding
           dimensions: 1024
+# 华为 ioT 平台配置
+huaweicloud:
+  ak: HPUALVOD2KDVKMG9Z9Q4
+  sk: ZwsKk8xAwrmvVaLFcXRh9dzNM1KZoN4klMrOw6TF
+  #如果是上海一，请填写"cn-east-3"；如果是北京四，请填写"cn-north-4";
+  regionId: cn-north-4
+  endpoint: bc3851edae.st1.iotda-app.cn-north-4.myhuaweicloud.com
+  projectId: 8210e493dac74cd3800d2542867ef0e0
+  #amqp相关配置 第二天课程接收设备数据使用
+  host: bc3851edae.st1.iotda-app.cn-north-4.myhuaweicloud.com
+  accessKey: YOuLjXvD
+  accessCode: ZFJlfWKc60L1JRnj5xJz5kEGBn46ShKT
+  queueName: DefaultQueue   #默认无需改动
 # Springdoc配置
 springdoc:
   api-docs:
@@ -100,3 +113,7 @@ oss:
   accessKeyId: ${OSS_XHZB_ACCESS_ID}
   accessKeySecret: ${OSS_XHZB_ACCESS_SECRECT}
   bucketName: ${OSS_XHZB_BUCKET_NAME}
+# 微信小程序
+wechat:
+  appid: wxa0722e50ca6a9f0c
+  secret: 89654236c71ef3f6e79643efea47a205
