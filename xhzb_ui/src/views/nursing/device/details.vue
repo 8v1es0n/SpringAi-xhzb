@@ -141,12 +141,6 @@
                 prop="functionId"
                 min-width="180"
               />
-              <el-table-column
-                label="功能名称"
-                align="center"
-                prop="functionName"
-                min-width="180"
-              />
               <el-table-column label="更新时间" align="center" prop="eventTime">
                 <template #default="scope">
                   <span>{{
