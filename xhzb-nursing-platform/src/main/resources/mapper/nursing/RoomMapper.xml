@@ -126,6 +126,69 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         where r.id = #{id}
     </select>
 
+    <!-- 房间(含房间设备) -> 床位(含入住老人、床位设备) 嵌套结果映射；设备上报数据不在此查询，后续从Redis填充 -->
+    <resultMap id="roomVoWithDeviceResultMap" type="com.xhzb.nursing.domain.vo.RoomVo">
+        <id property="id" column="rid"/>
+        <result property="code" column="rcode"/>
+        <result property="floorId" column="rfloor_id"/>
+        <result property="floorName" column="fname"/>
+        <result property="price" column="price"/>
+        <collection property="bedVoList" ofType="com.xhzb.nursing.domain.vo.BedVo">
+            <id property="id" column="bid"/>
+            <result property="bedNumber" column="bed_number"/>
+            <result property="bedStatus" column="bed_status"/>
+            <result property="roomId" column="b_room_id"/>
+            <result property="ename" column="ename"/>
+            <result property="elderId" column="eid"/>
+            <collection property="deviceVos" ofType="com.xhzb.nursing.domain.vo.DeviceVo">
+                <id property="id" column="bde_id"/>
+                <result property="iotId" column="bde_iot_id"/>
+                <result property="deviceName" column="bde_device_name"/>
+                <result property="productKey" column="bde_product_key"/>
+                <result property="productName" column="bde_product_name"/>
+            </collection>
+        </collection>
+        <collection property="deviceVos" ofType="com.xhzb.nursing.domain.vo.DeviceVo">
+            <id property="id" column="rde_id"/>
+            <result property="iotId" column="rde_iot_id"/>
+            <result property="deviceName" column="rde_device_name"/>
+            <result property="productKey" column="rde_product_key"/>
+            <result property="productName" column="rde_product_name"/>
+        </collection>
+    </resultMap>
+    <select id="selectRoomsWithDeviceByFloorId" resultMap="roomVoWithDeviceResultMap">
+        select r.id       as rid,
+               r.code     as rcode,
+               r.floor_id as rfloor_id,
+               f.name     as fname,
+               rt.price   as price,
+               b.id       as bid,
+               b.bed_number,
+               b.bed_status,
+               b.room_id  as b_room_id,
+               e.name     as ename,
+               e.id       as eid,
+               rde.id           as rde_id,
+               rde.iot_id       as rde_iot_id,
+               rde.device_name  as rde_device_name,
+               rde.product_key  as rde_product_key,
+               rde.product_name as rde_product_name,
+               bde.id           as bde_id,
+               bde.iot_id       as bde_iot_id,
+               bde.device_name  as bde_device_name,
+               bde.product_key  as bde_product_key,
+               bde.product_name as bde_product_name
+        from room r
+                 left join floor f on f.id = r.floor_id
+                 left join room_type rt on rt.name = r.type_name
+                 left join bed b on b.room_id = r.id
+                 left join elder e on e.bed_id = b.id
+                 left join device rde on rde.physical_location_type = 1 and rde.binding_location = r.id
+                 left join device bde on bde.physical_location_type = 2 and bde.binding_location = b.id
+        where r.floor_id = #{floorId}
+        order by r.sort, r.create_time desc
+    </select>
+
     <insert id="insertRoom" parameterType="Room" useGeneratedKeys="true" keyProperty="id">
         insert into room
         <trim prefix="(" suffix=")" suffixOverrides=",">

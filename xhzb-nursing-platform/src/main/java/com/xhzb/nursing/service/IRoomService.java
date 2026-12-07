@@ -70,4 +70,7 @@ public interface IRoomService extends IService<Room>
 
 
     RoomVo getRoomById(Long id);
+
+
+    List<RoomVo> getRoomsWithDeviceByFloorId(Long floorId);
 }

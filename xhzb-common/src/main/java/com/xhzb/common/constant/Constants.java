@@ -170,4 +170,5 @@ public class Constants
      */
     public static final String[] JOB_ERROR_STR = { "java.net.URL", "javax.naming.InitialContext", "org.yaml.snakeyaml",
             "org.springframework", "org.apache", "com.xhzb.common.utils.file", "com.xhzb.common.config", "com.xhzb.generator" };
+    public static final String IOT_ALL_PRODUCT_LIST = "iot:all:product:list";;
 }

@@ -109,4 +109,13 @@ public class FloorController extends BaseController
         List<TreeVo> list = floorService.getRoomAndBedByBedStatus(status);
         return success(list);
     }
+
+    /**
+     * 查询智能楼层
+     * @return  返回楼层信息
+     */
+    @GetMapping("/getAllFloorsWithDevice")
+    public AjaxResult getAllFloorWithDevice(){
+        return success(floorService.getAllFloorWithDevice());
+    }
 }

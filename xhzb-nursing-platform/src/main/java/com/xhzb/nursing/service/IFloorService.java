@@ -68,4 +68,12 @@ public interface IFloorService extends IService<Floor>
      * @return  返回数据
      */
     List<TreeVo> getRoomAndBedByBedStatus(Integer status);
+
+
+
+    /**
+     * 查询智能楼层
+     * @return  返回楼层信息
+     */
+    List<FloorVo> getAllFloorWithDevice();
 }

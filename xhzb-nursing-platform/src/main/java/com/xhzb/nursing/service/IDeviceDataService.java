@@ -12,6 +12,8 @@ import com.baomidou.mybatisplus.extension.service.IService;
  */
 public interface IDeviceDataService extends IService<DeviceData>
 {
+    /** 处理IoTDA设备属性上报消息 */
+    void processReportMessage(String contentStr);
     /**
      * 查询设备数据
      * 
@@ -59,4 +61,6 @@ public interface IDeviceDataService extends IService<DeviceData>
      * @return 结果
      */
     public int deleteDeviceDataById(Long id);
+
+    List<DeviceData> getDeviceLastData(String iotId);
 }

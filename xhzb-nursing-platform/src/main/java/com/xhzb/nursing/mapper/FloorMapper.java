@@ -73,4 +73,6 @@ public interface FloorMapper extends BaseMapper<Floor>
      * @return  返回数据
      */
     List<TreeVo> getRoomAndBedByBedStatus(Integer status);
+
+    List<FloorVo> getAllFloorsWithDevice();
 }

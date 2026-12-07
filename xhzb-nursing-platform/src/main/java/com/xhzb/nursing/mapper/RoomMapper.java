@@ -74,4 +74,13 @@ public interface RoomMapper extends BaseMapper<Room>
      * @return  返回结果
      */
     RoomVo getRoomById(Long id);
+
+    /**
+     * 根据楼层查询房间及其绑定的设备、床位及床位入住老人与床位绑定的设备
+     * （不含设备上报数据，设备数据后续从Redis填充）
+     *
+     * @param floorId 楼层ID
+     * @return 房间视图列表
+     */
+    List<RoomVo> selectRoomsWithDeviceByFloorId(Long floorId);
 }

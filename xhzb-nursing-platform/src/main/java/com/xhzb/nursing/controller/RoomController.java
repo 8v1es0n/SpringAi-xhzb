@@ -46,6 +46,14 @@ public class RoomController extends BaseController
         List<RoomVo> list = roomService.getRoomsByFloorId(floorId);
         return R.ok(list);
     }
+
+    @GetMapping("/getRoomsWithDeviceByFloorId/{floorId}")
+    @Operation(summary = "获取房间中的智能设备及数据")
+    public R<List<RoomVo>> getRoomsWithDeviceByFloorId(@Schema(name = "楼层ID", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable("floorId") Long floorId) {
+        List<RoomVo> list = roomService.getRoomsWithDeviceByFloorId(floorId);
+        return R.ok(list);
+    }
+
     /**
      * 查询房间列表
      */
