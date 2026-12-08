@@ -2,6 +2,7 @@ package com.xhzb.nursing.task;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.xhzb.nursing.domain.Contract;
+import com.xhzb.nursing.service.IAlertRuleService;
 import com.xhzb.nursing.service.IContractService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -31,5 +32,13 @@ public class NursingTask {
         for (Contract contract : contractList) {contract.setStatus(1);}
         // 批量更新
         contractService.updateBatchById(contractList);
+    }
+
+
+    @Autowired
+    private IAlertRuleService iAlertRuleService;
+
+    public void alertFilter(){
+        iAlertRuleService.alertFilter();
     }
 }

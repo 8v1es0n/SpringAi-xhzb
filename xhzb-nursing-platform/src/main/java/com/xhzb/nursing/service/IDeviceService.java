@@ -1,6 +1,8 @@
 package com.xhzb.nursing.service;
 
 import java.util.List;
+
+import com.xhzb.common.core.domain.AjaxResult;
 import com.xhzb.nursing.domain.Device;
 import com.xhzb.nursing.domain.vo.DeviceDetailVo;
 import com.xhzb.nursing.domain.vo.DeviceReportedDataVo;
@@ -72,4 +74,6 @@ public interface IDeviceService extends IService<Device>
      * 从物联网平台同步产品列表
      */
     void syncProductList();
+
+    AjaxResult queryProduct(String productKey);
 }

@@ -73,13 +73,12 @@ public class DeviceDataServiceImpl extends ServiceImpl<DeviceDataMapper, DeviceD
                 data.setPhysicalLocationType(device.getPhysicalLocationType());
                 data.setDeviceDescription(device.getDeviceDescription());
                 data.setDataValue(value == null ? null : String.valueOf(value));
-                log.info("DataValue值为:" + data.getDataValue());
                 data.setAlarmTime(alarmTime);
                 dataList.add(data);
             });
         });
-        //  落库mysql
-        // if (!dataList.isEmpty()) saveBatch(dataList);
+        // 落库mysql
+        if (!dataList.isEmpty()) saveBatch(dataList);
         try
         {
             redisTemplate.opsForHash().put("iot:device_last_data", iotId, JSONUtil.toJsonStr(dataList));

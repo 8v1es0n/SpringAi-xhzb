@@ -1,29 +1,20 @@
 package com.xhzb.nursing.service.impl;
 
-import java.util.List;
+import java.util.*;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.json.JSONUtil;
+import com.baomidou.mybatisplus.core.toolkit.StringUtils;
 import com.huaweicloud.sdk.iotda.v5.IoTDAClient;
-import com.huaweicloud.sdk.iotda.v5.model.ListProductsRequest;
-import com.huaweicloud.sdk.iotda.v5.model.ListProductsResponse;
-import com.huaweicloud.sdk.iotda.v5.model.ProductSummary;
-import com.huaweicloud.sdk.iotda.v5.model.AddDeviceRequest;
-import com.huaweicloud.sdk.iotda.v5.model.AddDevice;
-import com.huaweicloud.sdk.iotda.v5.model.AddDeviceResponse;
-import com.huaweicloud.sdk.iotda.v5.model.ShowDeviceRequest;
-import com.huaweicloud.sdk.iotda.v5.model.ShowDeviceResponse;
-import com.huaweicloud.sdk.iotda.v5.model.ShowDeviceShadowRequest;
-import com.huaweicloud.sdk.iotda.v5.model.ShowDeviceShadowResponse;
-import com.huaweicloud.sdk.iotda.v5.model.DeviceShadowData;
-import com.huaweicloud.sdk.iotda.v5.model.DeviceShadowProperties;
+import com.huaweicloud.sdk.iotda.v5.model.*;
 import com.xhzb.common.constant.Constants;
+import com.xhzb.common.core.domain.AjaxResult;
 import com.xhzb.common.exception.base.BaseException;
 import com.xhzb.nursing.domain.vo.ProductVo;
 import com.xhzb.nursing.domain.vo.DeviceDetailVo;
 import com.xhzb.nursing.domain.vo.DeviceReportedDataVo;
-import java.util.ArrayList;
-import java.util.Map;
+
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
@@ -34,7 +25,6 @@ import com.xhzb.nursing.mapper.DeviceMapper;
 import com.xhzb.nursing.domain.Device;
 import com.xhzb.nursing.service.IDeviceService;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-import java.util.Arrays;
 
 /**
  * 设备Service业务层处理
@@ -233,5 +223,30 @@ public class DeviceServiceImpl extends ServiceImpl<DeviceMapper, Device> impleme
             e.printStackTrace();
             throw new BaseException("iot.sync.product.list.failed", "Failed to sync product list from IoT platform");
         }
+    }
+
+    @Override
+    public AjaxResult queryProduct(String productKey) {
+        // 参数校验
+        if (StringUtils.isEmpty(productKey)){
+            throw new RuntimeException("请输入正确的参数");
+        }
+        // 调用华为云物联网接口
+        ShowProductRequest showProductRequest = new ShowProductRequest();
+        showProductRequest.setProductId(productKey);
+        ShowProductResponse response;
+
+        try {
+            response = ioTDAClient.showProduct(showProductRequest);
+        } catch (Exception e) {
+            throw new RuntimeException("查询产品详情失败");
+        }
+
+        // 判断是否存在服务数据
+        List<ServiceCapability> serviceCapabilities = response.getServiceCapabilities();
+        if (CollUtil.isEmpty(serviceCapabilities)){
+            return AjaxResult.success(Collections.emptyList());
+        }
+        return AjaxResult.success(serviceCapabilities);
     }
 }

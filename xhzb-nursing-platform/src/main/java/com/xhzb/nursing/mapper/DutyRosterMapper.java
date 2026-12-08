@@ -3,6 +3,7 @@ package com.xhzb.nursing.mapper;
 import java.util.List;
 import com.xhzb.nursing.domain.DutyRoster;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
 
 /**
  * 值班排班 数据层
@@ -27,7 +28,7 @@ public interface DutyRosterMapper {
     /**
      * 查询当前时刻在岗的值班人员
      */
-    List<DutyRoster> selectCurrentDutyUsers();
+    List<DutyRoster> selectCurrentDutyUsers(@Param("dutyDate") String dutyDate, @Param("dutyTime") String dutyTime);
 
     /**
      * 按日期查询排班列表

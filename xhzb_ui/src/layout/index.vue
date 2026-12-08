@@ -95,14 +95,15 @@ const setwebSocket = () => {
   // TODO 一般传一个随机数字，不过本项目传的是用户id
   // const clientId = Math.random().toString(36).substr(2)
   // socket.value = new WebSocket(`ws://172.16.17.191:9000/ws/${userStore.id}`)
-  console.log(`${import.meta.env.VITE_APP_SOCKET_URL}/ws/${userStore.id}`);
   socket.value = new WebSocket(
     `${import.meta.env.VITE_APP_SOCKET_URL}/ws/${userStore.id}`
   );
+  socket.value.onerror = (error) => console.error('[报警WebSocket]连接错误', error);
   socket.value.onmessage = (event) => {
-    const res = JSON.parse(event.data);
+    let res;
+    try { res = JSON.parse(event.data); }
+    catch (error) { console.error('[报警WebSocket]消息JSON解析失败', error, event.data); return; }
     warnData.value = res;
-    console.log(res);
     if (res.notifyType === 1) {
       // 报警异常
       if (res.isAllConsumer) {

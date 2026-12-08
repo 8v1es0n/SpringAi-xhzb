@@ -170,4 +170,10 @@ public class DeviceController extends BaseController
         }
         return success(JSONUtil.toList(products, ProductVo.class));
     }
+
+    @GetMapping("/queryProduct/{productKey}")
+    @Operation(summary = "查询产品详情")
+    public AjaxResult queryProduct(@PathVariable String productKey){
+        return deviceService.queryProduct(productKey);
+    }
 }

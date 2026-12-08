@@ -1,7 +1,6 @@
 package com.xhzb.nursing.service.impl;
 
 import java.util.List;
-import java.util.stream.Collectors;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -56,7 +55,11 @@ public class DutyRosterServiceImpl implements IDutyRosterService {
      */
     @Override
     public List<CurrentDutyUserDTO> getCurrentDutyUsers() {
-        List<DutyRoster> list = dutyRosterMapper.selectCurrentDutyUsers();
+        java.time.ZonedDateTime shanghaiNow = java.time.ZonedDateTime.now(java.time.ZoneId.of("Asia/Shanghai"));
+        String dutyDate = shanghaiNow.toLocalDate().toString();
+        String dutyTime = shanghaiNow.toLocalTime().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm:ss"));
+        List<DutyRoster> list = dutyRosterMapper.selectCurrentDutyUsers(dutyDate, dutyTime);
+        if (list == null || list.isEmpty()) return java.util.Collections.emptyList();
         return list.stream().map(roster -> {
             CurrentDutyUserDTO dto = new CurrentDutyUserDTO();
             BeanUtils.copyProperties(roster, dto);

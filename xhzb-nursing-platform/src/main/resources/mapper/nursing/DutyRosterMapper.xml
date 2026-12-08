@@ -58,14 +58,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <include refid="selectDutyRosterVo"/>
         where r.status = '0'
           and (
-              (s.is_next_day = 0 and curtime() between s.start_time and s.end_time)
+              (s.is_next_day = 0 and #{dutyTime} between s.start_time and s.end_time)
               or
-              (s.is_next_day = 1 and (curtime() >= s.start_time or curtime() &lt;= s.end_time))
+              (s.is_next_day = 1 and (#{dutyTime} >= s.start_time or #{dutyTime} &lt;= s.end_time))
           )
           and (
-              (s.is_next_day = 0 and r.duty_date = curdate())
+              (s.is_next_day = 0 and r.duty_date = #{dutyDate})
               or
-              (s.is_next_day = 1 and r.duty_date = case when curtime() >= s.start_time then curdate() else date_sub(curdate(), interval 1 day) end)
+              (s.is_next_day = 1 and r.duty_date = case when #{dutyTime} >= s.start_time then #{dutyDate} else date_sub(#{dutyDate}, interval 1 day) end)
           )
     </select>
 
